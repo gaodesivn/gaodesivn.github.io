@@ -15,6 +15,7 @@ button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--r
 .hero{background:var(--y);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;padding:16px var(--gut) 40px;min-height:min(720px,calc(100vh - 64px))}
 .hero h1{font-size:clamp(40px,5.8vw,84px);letter-spacing:-.04em}
 .say p{font-size:clamp(18px,1.6vw,22px);margin:22px 0 30px;max-width:30em}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.say .tm{font-size:16px;font-weight:600;margin:24px 0 0}
 .tool{justify-self:center;width:min(100%,600px);text-align:center}.tool figcaption{font-size:15px;margin-top:8px}
 .plate{position:relative;--x:30%;--y0:22%}.plate img{width:100%}
 .shine,.sweep{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(img/hero.webp) center/100% 100% no-repeat;mask:url(img/hero.webp) center/100% 100% no-repeat}
