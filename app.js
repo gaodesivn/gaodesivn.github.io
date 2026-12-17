@@ -15,7 +15,7 @@ const draw=()=>{
     const d=by.get(k).dataset,q=(n,s,l)=>{const b=el("button",{type:"button",textContent:s});b.setAttribute("aria-label",l+" "+d.n);b.dataset.k=k;b.dataset.d=n;return b};
     return el("li",{},el("img",{src:by.get(k).querySelector("img").src,alt:""}),el("div",{},el("b",{textContent:d.n}),el("small",{textContent:d.q})),el("div",{className:"qty"},q(-1,"−","Bớt"),el("span",{textContent:sel[k]}),q(1,"+","Thêm")));
   }));
-  $("msg").textContent="Chép xong, dán vào tin nhắn gửi 086 539 3966.";
+  $("msg").textContent="Zalo của cửa hàng: 086 539 3966.";
   if(!ks.length&&$("dlg").open)$("dlg").close();
 };
 
@@ -25,10 +25,12 @@ $("open").addEventListener("click",()=>$("dlg").showModal());
 $("close").addEventListener("click",()=>$("dlg").close());
 $("clear").addEventListener("click",()=>{sel={};draw()});
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
-$("copy").addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText(text());$("msg").textContent="Đã chép. Dán vào tin nhắn gửi 086 539 3966."}
+const copy=async()=>{
+  try{await navigator.clipboard.writeText(text());$("msg").textContent="Đã chép. Mở Zalo 086 539 3966, dán vào khung chat rồi gửi."}
   catch{$("msg").textContent="Máy không cho chép tự động. Giữ và chép đoạn này:\n\n"+text()}
-});
+};
+$("copy").addEventListener("click",copy);
+$("zalo").addEventListener("click",copy);
 
 const hay=new Map(tiles.map(t=>[t,fold([t.dataset.n,t.dataset.q,t.closest(".group").querySelector("h2").textContent].join(" "))]));
 const find=()=>{
