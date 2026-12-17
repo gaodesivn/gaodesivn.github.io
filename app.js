@@ -40,6 +40,11 @@ const find=()=>{
   document.querySelector(".shop").classList.toggle("hit",w.length>0);
   $("count").textContent=n+" sản phẩm";$("none").hidden=n>0;
 };
+for(const g of document.querySelectorAll(".group")){
+  const u=g.querySelector(".tiles"),n=u.children.length-3;if(n<1)continue;u.classList.add("cut");
+  const b=el("button",{type:"button",className:"more",textContent:`Xem thêm ${n} món`});b.setAttribute("aria-label",`Xem thêm ${n} món nhóm ${g.querySelector("h2").textContent}`);
+  b.addEventListener("click",()=>{u.classList.remove("cut");b.remove();u.children[3].querySelector(".add").focus({preventScroll:true})});g.append(b);
+}
 $("q").addEventListener("input",find);
 document.querySelector(".cats").addEventListener("click",()=>{if($("q").value){$("q").value="";find()}});
 
