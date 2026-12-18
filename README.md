@@ -1,6 +1,6 @@
 # Gaodesi Tools Việt Nam
 
-Trang giới thiệu 60 sản phẩm. Web tĩnh, không cần máy chủ, không có cơ sở dữ liệu.
+Trang giới thiệu 69 sản phẩm. Web tĩnh, không cần máy chủ, không có cơ sở dữ liệu.
 
 - `index.html`: nội dung và sản phẩm
 - `style.css`: giao diện
