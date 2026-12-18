@@ -4,7 +4,7 @@ Trang giới thiệu 60 sản phẩm. Web tĩnh, không cần máy chủ, không
 
 - `index.html`: nội dung và sản phẩm
 - `style.css`: giao diện
-- `app.js`: tìm kiếm, danh sách hỏi giá
+- `app.js`: tìm kiếm, giỏ hàng, tính giá
 - `img/`: ảnh sản phẩm (`nhóm-số.webp`, ví dụ `07-1.webp` là món đầu của nhóm 7)
 - `_headers`: thiết lập bảo mật, chỉ có tác dụng trên Cloudflare Pages
 
