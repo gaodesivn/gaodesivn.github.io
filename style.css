@@ -44,6 +44,7 @@ button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--r
 .hit .tile .pic{flex:none;height:170px;min-height:0;background:none;padding:0;margin-bottom:14px}.hit .tile .pic img{inset:0;width:100%;height:100%}
 .hit .lead h3{font-size:17px;letter-spacing:0}.hit .lead p{font-size:15px;color:var(--m)}.hit .group{margin-bottom:44px}.hit .group h2{font-size:26px}.hit .group header p{display:none}
 .more{display:none}
+@media(min-width:701px){.shop:not(.hit) .big .cut .tile:nth-child(n+10){display:none}.shop:not(.hit) .big .more{display:block;min-height:48px;margin:18px auto 0;padding:0 28px;border:2px solid var(--k);border-radius:24px;background:none;font-weight:600;cursor:pointer}.big .more:hover{background:var(--k);color:#fff}}
 [hidden]{display:none!important}.none{font-size:20px;padding:20px 0 80px}
 
 .ask{background:var(--k);color:#fff;padding:clamp(56px,8vw,110px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 8vw}

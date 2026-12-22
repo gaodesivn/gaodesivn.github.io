@@ -10,13 +10,13 @@ const vnd=x=>x.toLocaleString("vi-VN")+"đ";
 const item=k=>{const[id,i]=k.split("#"),d=by.get(id).dataset,v=V.get(id)[+i];return{id,i:+i,n:d.n,q:d.q,v,qty:sel[k]}};
 const keys=()=>Object.keys(sel).sort();
 const calc=()=>{
-  const it=keys().map(item),priced=it.filter(x=>x.v);
+  const it=keys().map(item),priced=it.filter(x=>x.v&&x.v[2]!=null);
   const le=priced.reduce((s,x)=>s+x.v[2]*x.qty,0),dl=le>=MOC,sub=dl?priced.reduce((s,x)=>s+x.v[3]*x.qty,0):le,vat=Math.round(sub*.01)*10;
   return{it,dl,le,sub,vat,tot:sub+vat,lh:it.length-priced.length};
 };
 const label=x=>x.v?[x.v[1],x.v[0]].filter(Boolean).join(" "):x.q;
 const text=()=>{const c=calc();return["Chào Gaodesi Tools Việt Nam, tôi muốn đặt hàng (đặt trước, giao 7–14 ngày):",
-  ...c.it.map((x,j)=>x.v?`${j+1}. ${x.n} – ${label(x)} – SL ${x.qty} × ${vnd(x.v[c.dl?3:2])} = ${vnd(x.v[c.dl?3:2]*x.qty)}`:`${j+1}. ${x.n} (${x.q}) – SL ${x.qty} – nhờ báo giá`),
+  ...c.it.map((x,j)=>x.v&&x.v[2]!=null?`${j+1}. ${x.n} – ${label(x)} – SL ${x.qty} × ${vnd(x.v[c.dl?3:2])} = ${vnd(x.v[c.dl?3:2]*x.qty)}`:`${j+1}. ${x.n} (${label(x)}) – SL ${x.qty} – nhờ báo giá`),
   `Giá áp dụng: ${c.dl?"đại lý cấp 2 (đơn từ 5 triệu)":"giá lẻ"}`,`Tiền hàng chưa VAT: ${vnd(c.sub)}`,`VAT 10%: ${vnd(c.vat)}`,`Tổng thanh toán: ${vnd(c.tot)}${c.lh?" (chưa gồm món nhờ báo giá)":""}`,
   "Phí giao hàng: nhờ cửa hàng báo theo địa chỉ.","Tên, số điện thoại, địa chỉ nhận hàng: "].join("\n")};
 
@@ -31,7 +31,7 @@ const draw=()=>{
     const vs=V.get(x.id);let pick;
     if(vs.length>1){pick=el("select",{className:"cz"},...vs.map((v,i)=>el("option",{value:i,textContent:label({v}),selected:i===x.i})));pick.dataset.k=k;pick.setAttribute("aria-label","Chọn cỡ "+x.n)}
     else pick=el("small",{textContent:label(x)});
-    const pr=x.v?el("small",{className:"pr",textContent:vnd(x.v[c.dl?3:2])+" × "+x.qty+" = "+vnd(x.v[c.dl?3:2]*x.qty)}):el("small",{className:"pr",textContent:"Liên hệ báo giá"});
+    const pr=x.v&&x.v[2]!=null?el("small",{className:"pr",textContent:vnd(x.v[c.dl?3:2])+" × "+x.qty+" = "+vnd(x.v[c.dl?3:2]*x.qty)}):el("small",{className:"pr",textContent:"Liên hệ báo giá"});
     return el("li",{},el("img",{src:by.get(x.id).querySelector("img").src,alt:""}),el("div",{},el("b",{textContent:x.n}),pick,pr),el("div",{className:"qty"},q(-1,"−","Bớt"),el("span",{textContent:x.qty}),q(1,"+","Thêm")));
   }));
   const row=(a,b,cl="")=>el("p",{className:cl},el("span",{textContent:a}),el("b",{textContent:b}));
@@ -66,9 +66,9 @@ const find=()=>{
   $("count").textContent=n+" sản phẩm";$("none").hidden=n>0;
 };
 for(const g of document.querySelectorAll(".group")){
-  const u=g.querySelector(".tiles"),n=u.children.length-3;if(n<1)continue;u.classList.add("cut");
-  const b=el("button",{type:"button",className:"more",textContent:`Xem thêm ${n} món`});b.setAttribute("aria-label",`Xem thêm ${n} món nhóm ${g.querySelector("h2").textContent}`);
-  b.addEventListener("click",()=>{u.classList.remove("cut");b.remove();u.children[3].querySelector(".add").focus({preventScroll:true})});g.append(b);
+  const u=g.querySelector(".tiles"),n=u.children.length;if(n<4)continue;u.classList.add("cut");if(n>9)g.classList.add("big");
+  const b=el("button",{type:"button",className:"more",textContent:`Xem cả nhóm, ${n} món`});b.setAttribute("aria-label",`Xem cả ${n} món nhóm ${g.querySelector("h2").textContent}`);
+  b.addEventListener("click",()=>{u.classList.remove("cut");b.remove();u.children[matchMedia("(max-width:700px)").matches?3:9].querySelector(".add").focus({preventScroll:true})});g.append(b);
 }
 $("q").addEventListener("input",find);
 document.querySelector(".cats").addEventListener("click",()=>{if($("q").value){$("q").value="";find()}});
